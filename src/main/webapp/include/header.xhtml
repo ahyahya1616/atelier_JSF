@@ -1,0 +1,23 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui">
+
+  <p:menubar style="background-color:#007bff; color:white; border:none;">
+
+    <!-- Utilisateur non connecté -->
+    <h:panelGroup rendered="#{!internauteBean.connecte}">
+      <p:menuitem value="Connexion" outcome="/internaute/login.xhtml" icon="pi pi-sign-in"/>
+      <p:menuitem value="Inscription" outcome="/internaute/register.xhtml" icon="pi pi-user-plus"/>
+    </h:panelGroup>
+
+    <!-- Utilisateur connecté -->
+    <h:panelGroup rendered="#{internauteBean.connecte}">
+      <p:menuitem value="Accueil" outcome="/internaute/accueil.xhtml" icon="pi pi-home"/>
+      <p:menuitem value="Produits" outcome="/produit/listProduits.xhtml" icon="pi pi-shopping-cart"/>
+      <p:menuitem value="Commandes" outcome="/commande/listCommandes.xhtml" icon="pi pi-list"/>
+      <p:menuitem value="Déconnexion" action="#{internauteBean.logout}" icon="pi pi-sign-out"/>
+    </h:panelGroup>
+
+  </p:menubar>
+</ui:composition>

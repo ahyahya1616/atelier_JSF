@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Inscription - eCommerce</title>
+</h:head>
+
+<h:body style="background-color:#f4f6f8;">
+
+    <ui:include src="/include/header.xhtml"/>
+
+    <h:form style="width:400px; margin:80px auto; padding:30px; background:white; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+        <h2 style="text-align:center; color:#007bff;">Créer un compte</h2>
+
+        <p:inputText id="nom" value="#{internauteBean.nom}" label="Nom complet" placeholder="Nom complet" style="width:100%; margin-bottom:15px;"/>
+        <p:inputText id="email" value="#{internauteBean.email}" label="Email" placeholder="Email" style="width:100%; margin-bottom:15px;"/>
+        <p:password id="password" value="#{internauteBean.password}" label="Mot de passe" placeholder="Mot de passe" feedback="false" style="width:100%; margin-bottom:15px;"/>
+
+        <p:commandButton value="S'inscrire" action="#{internauteBean.register}" styleClass="ui-button-success" icon="pi pi-check" style="width:100%;"/>
+
+        <p:button value="Déjà un compte ?" outcome="/internaute/login.xhtml" styleClass="ui-button-secondary" icon="pi pi-sign-in" style="width:100%; margin-top:10px;"/>
+    </h:form>
+
+    <ui:include src="/include/footer.xhtml"/>
+</h:body>
+</html>

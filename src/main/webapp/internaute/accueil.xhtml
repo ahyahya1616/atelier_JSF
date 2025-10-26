@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Accueil - eCommerce</title>
+</h:head>
+
+<h:body style="background-color:#fafafa;">
+
+    <ui:include src="/include/header.xhtml"/>
+
+    <div style="padding:30px; text-align:center;">
+        <h1>Bienvenue, #{internauteBean.internauteConnecte.nom} </h1>
+        <p>Bienvenue dans votre espace e-Commerce. Vous pouvez naviguer dans la vitrine, ajouter des produits au panier, ou consulter vos commandes.</p>
+
+        <p:button value="Voir la vitrine" outcome="/produit/listProduits.xhtml" icon="pi pi-shopping-bag" styleClass="ui-button-success" style="margin-top:20px;"/>
+    </div>
+
+    <ui:include src="/include/footer.xhtml"/>
+
+</h:body>
+</html>

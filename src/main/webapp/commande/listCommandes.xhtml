@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Liste des Commandes</title>
+</h:head>
+
+<h:body style="background-color:#f9fafb;">
+
+    <h:form>
+        <h2 style="text-align:center; color:#333;">Liste des Commandes</h2>
+
+        <p:dataTable value="#{commandeBean.commandes}" var="cmd"
+                     styleClass="p-datatable-sm"
+                     paginator="true" rows="5"
+                     emptyMessage="Aucune commande trouvée.">
+
+            <p:column headerText="ID">
+                <h:outputText value="#{cmd.id}" />
+            </p:column>
+
+            <p:column headerText="Date de commande">
+                <h:outputText value="#{cmd.dateCommande}" />
+            </p:column>
+
+            <p:column headerText="Total">
+                <h:outputText value="#{cmd.total}" />
+            </p:column>
+
+            <p:column headerText="Statut">
+                <h:outputText value="#{cmd.statut}" />
+            </p:column>
+
+            <p:column headerText="Internaute" rendered="#{not empty cmd.internaute}">
+                <h:outputText value="#{cmd.internaute.nom}" />
+            </p:column>
+
+        </p:dataTable>
+    </h:form>
+
+</h:body>
+</html>
